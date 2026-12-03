@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Council AI · 本地多模型专家议会系统 | AI-Native Builder 作品展示</title>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --bg-soft: #efede7;
+      --surface: #ffffff;
+      --surface-muted: #faf9f6;
+      --ink: #1d1c19;
+      --ink-sec: #57534c;
+      --ink-muted: #8a847a;
+      --border: #e5e1d8;
+      --border-strong: #cfc9bc;
+      --accent: #4c3f7a;
+      --accent-soft: #f3f0fc;
+      --accent-border: #d7cef2;
+      --emerald: #1b7a52;
+      --emerald-soft: #edf8f3;
+      --emerald-border: #b7e3cf;
+      --amber: #b4690e;
+      --amber-soft: #fef7eb;
+      --amber-border: #f3d7a4;
+      --rose: #b83b32;
+      --rose-soft: #fdf1f0;
+      --rose-border: #f0c2be;
+      --shadow-sm: 0 1px 2px rgba(28,27,24,0.04), 0 8px 22px rgba(28,27,24,0.045);
+      --shadow-md: 0 6px 18px rgba(28,27,24,0.06), 0 20px 44px rgba(28,27,24,0.06);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --max-w: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 10% 0%, #fcfbf9 0%, var(--bg) 55%, #f2efe9 100%);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248, 247, 244, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(229, 225, 216, 0.85);
+    }
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 14px; }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: linear-gradient(135deg, #d97757, var(--accent));
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .nav-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-link {
+      text-decoration: none; color: var(--ink-sec); font-size: 13px; font-weight: 550;
+      padding: 6px 12px; border-radius: 999px; transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-link:hover { background: var(--surface); color: var(--ink); }
+    .cta-mini {
+      text-decoration: none; font-size: 12.5px; font-weight: 650; padding: 6px 13px;
+      border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+      transition: all 0.15s ease;
+    }
+    .cta-mini:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0,0,0,0.06); }
+    .cta-mini.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+    /* Container */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 30px 24px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 40px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: ""; position: absolute; right: -90px; top: -90px; width: 320px; height: 320px;
+      border-radius: 50%; background: radial-gradient(circle, rgba(76, 63, 122, 0.08) 0%, rgba(76, 63, 122, 0) 70%);
+      pointer-events: none;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 620; border: 1px solid var(--border); background: var(--surface-muted); color: var(--ink-sec);
+    }
+    .pill.accent { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+    .pill.emerald { background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald); }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(25px, 3.5vw, 36px);
+      line-height: 1.24;
+      letter-spacing: -0.03em;
+      font-weight: 780;
+    }
+    .hero-lead {
+      margin: 0 0 22px;
+      max-width: 850px;
+      color: var(--ink-sec);
+      font-size: 15.5px;
+      line-height: 1.72;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 12px;
+      font-size: 13.5px; font-weight: 650; text-decoration: none; border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--ink); transition: all 0.15s ease; cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,0.07); }
+    .btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .btn.accent { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .kpi-card {
+      background: var(--surface-muted); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 15px 17px;
+    }
+    .kpi-label { font-size: 12px; color: var(--ink-muted); font-weight: 600; margin-bottom: 4px; }
+    .kpi-val { font-size: 25px; font-weight: 780; letter-spacing: -0.03em; line-height: 1.15; }
+    .kpi-val.emerald { color: var(--emerald); }
+    .kpi-val.accent { color: var(--accent); }
+    .kpi-sub { margin-top: 6px; font-size: 12px; color: var(--ink-sec); line-height: 1.45; }
+
+    /* Sections */
+    .section-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+    .section-tag { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); }
+    .section-head h2 { margin: 0; font-size: clamp(22px, 3vw, 27px); letter-spacing: -0.02em; line-height: 1.25; }
+    .section-desc { margin: 0; color: var(--ink-sec); max-width: 840px; font-size: 14.5px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 24px; box-shadow: var(--shadow-sm);
+    }
+
+    /* Screenshot Showcase */
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: 1.48fr 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .shot-frame {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+    .shot-frame img { width: 100%; height: auto; display: block; }
+    .shot-meta h3 { margin: 0 0 8px; font-size: 17px; line-height: 1.35; }
+    .shot-meta p { margin: 0 0 12px; font-size: 13.5px; color: var(--ink-sec); line-height: 1.65; }
+    .shot-points { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-sec); }
+    .shot-points li + li { margin-top: 6px; }
+
+    /* 60s Live Simulator */
+    .demo-shell {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      box-shadow: var(--shadow-md); overflow: hidden;
+    }
+    .demo-toolbar {
+      background: var(--surface-muted); border-bottom: 1px solid var(--border); padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .demo-dots { display: flex; align-items: center; gap: 7px; }
+    .demo-dots span { width: 10px; height: 10px; border-radius: 50%; background: #dad5cb; }
+    .demo-dots .url-bar {
+      width: auto; height: auto; border-radius: 8px; background: var(--surface); border: 1px solid var(--border);
+      padding: 4px 12px; font-size: 12px; color: var(--ink-muted); margin-left: 8px;
+    }
+    .toolbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tab-bar {
+      display: inline-flex; flex-wrap: wrap; gap: 5px; background: var(--bg-soft); padding: 4px;
+      border-radius: 12px; border: 1px solid var(--border);
+    }
+    .tab-btn {
+      appearance: none; border: none; background: transparent; color: var(--ink-sec); font-family: inherit;
+      font-size: 12px; font-weight: 650; padding: 6px 11px; border-radius: 9px; cursor: pointer; transition: all 0.14s ease;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .play-btn {
+      appearance: none; border: 1px solid var(--accent-border); background: var(--accent-soft); color: var(--accent);
+      font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 7px 14px; border-radius: 10px; cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .play-btn:hover { background: var(--accent); color: #fff; }
+    .sim-progress-track { height: 3px; background: var(--bg-soft); width: 100%; }
+    .sim-progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--emerald)); transition: width 0.35s ease; }
+
+    .demo-grid { display: grid; grid-template-columns: 1.45fr 1fr; min-height: 360px; }
+    .demo-page { padding: 22px 26px; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 12px; }
+    .demo-side { padding: 20px 22px; background: var(--surface-muted); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .demo-side h3 { margin: 0 0 6px; font-size: 16px; }
+    .demo-side p { margin: 0; font-size: 13px; color: var(--ink-sec); }
+    .demo-tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; margin-bottom: 8px; }
+    .demo-tag.bad { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
+    .demo-tag.mid { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+    .demo-tag.good { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
+
+    .sim-q {
+      background: var(--bg-soft); border-radius: 12px; padding: 10px 14px; font-size: 13px; color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .chip-pool { display: flex; flex-wrap: wrap; gap: 7px; }
+    .sim-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
+      font-size: 12px; border: 1px solid var(--border); background: var(--surface-muted); color: var(--ink);
+    }
+    .sim-chip.ok { border-color: var(--emerald-border); background: var(--emerald-soft); color: #194d36; }
+    .sim-chip.veto { border-color: var(--rose-border); background: var(--rose-soft); color: var(--rose); text-decoration: line-through; }
+    .sim-chip.swap { border-color: var(--amber-border); background: var(--amber-soft); color: #7a4607; }
+    .sim-box {
+      border-radius: 12px; padding: 13px 15px; font-size: 13px; line-height: 1.6;
+      border-left: 3px solid var(--emerald); background: #f7fbf9; color: #214033;
+    }
+    .sim-box.bad { border-left-color: var(--rose); background: var(--rose-soft); color: #6b221d; }
+    .sim-box.warn { border-left-color: var(--amber); background: var(--amber-soft); color: #6c4106; }
+
+    .sse-console {
+      background: #1d1c19; color: #e8e4da; border-radius: 12px; padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; line-height: 1.55;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .sse-head { font-size: 11px; color: #9c9589; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 2px; }
+    .sse-line { display: flex; gap: 8px; align-items: baseline; }
+    .sse-ev { color: #8ad6b4; font-weight: 700; flex-shrink: 0; }
+    .sse-ev.warn { color: #f6c478; }
+    .sse-ev.err { color: #f49b94; }
+
+    /* SVG Diagram */
+    .diagram-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 24px; box-shadow: var(--shadow-sm);
+    }
+    .diagram-card svg { width: 100%; height: auto; display: block; }
+
+    /* Interactive 16-Role Constellation (replaces long static table!) */
+    .constellation-card {
+      margin-top: 18px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 22px 24px; box-shadow: var(--shadow-sm);
+    }
+    .constellation-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .constellation-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+    }
+    .lane-col {
+      background: var(--surface-muted); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .lane-title { font-size: 11.5px; font-weight: 750; color: var(--accent); letter-spacing: 0.04em; margin-bottom: 2px; }
+    .role-pill {
+      appearance: none; width: 100%; text-align: left; font-family: inherit;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 10px; cursor: pointer; transition: all 0.14s ease;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .role-pill:hover { border-color: var(--accent-border); transform: translateY(-1px); }
+    .role-pill.lit { border-color: var(--emerald-border); background: #f6fcf9; }
+    .role-pill.dim { opacity: 0.42; }
+    .role-pill.selected { box-shadow: 0 0 0 2px var(--accent); opacity: 1; }
+    .role-pill-name { font-size: 12.5px; font-weight: 700; color: var(--ink); display: flex; justify-content: space-between; gap: 6px; }
+    .role-pill-model { font-size: 11.5px; font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--emerald); font-weight: 600; }
+    .role-pill.dim .role-pill-model { color: var(--ink-muted); }
+    .role-inspector {
+      margin-top: 12px; background: var(--surface-muted); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .role-inspector code { background: var(--surface); border: 1px solid var(--border); padding: 2px 7px; border-radius: 6px; font-size: 12px; }
+
+    /* Charts & Honest Limits Strip */
+    .bar-row {
+      display: grid; grid-template-columns: 245px 1fr 165px; align-items: center; gap: 14px;
+      padding: 11px 0; border-bottom: 1px dashed var(--border);
+    }
+    .bar-row:last-child { border-bottom: none; }
+    .bar-label { font-size: 13.5px; font-weight: 650; }
+    .bar-sub { display: block; font-size: 11.5px; font-weight: 400; color: var(--ink-muted); }
+    .bar-track { height: 13px; background: var(--bg-soft); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s cubic-bezier(0.22,1,0.36,1); }
+    .bar-fill.emerald { background: linear-gradient(90deg, #2ca573, #1b7a52); }
+    .bar-fill.accent { background: linear-gradient(90deg, #6b5aa8, #4c3f7a); }
+    .bar-fill.muted { background: #b8b2a6; }
+    .bar-fill.rose { background: linear-gradient(90deg, #d8655c, #b83b32); }
+    .bar-val { text-align: right; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .limits-strip {
+      margin-top: 16px;
+      background: var(--amber-soft); border: 1px solid var(--amber-border); border-radius: var(--radius-md);
+      padding: 16px 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+    }
+    .limit-item { font-size: 12.5px; color: #5b3a08; line-height: 1.5; }
+    .limit-item strong { display: block; font-size: 13px; margin-bottom: 3px; color: #7a4607; }
+
+    /* Timeline */
+    .phase-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .phase-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 16px; cursor: pointer; text-align: left; font-family: inherit;
+      display: flex; flex-direction: column; gap: 6px; transition: all 0.14s ease;
+    }
+    .phase-card:hover { border-color: var(--accent-border); transform: translateY(-2px); }
+    .phase-card.active { background: var(--accent-soft); border-color: var(--accent); }
+    .phase-date { font-size: 11.5px; font-weight: 700; color: var(--accent); }
+    .phase-title { font-size: 14px; font-weight: 750; color: var(--ink); line-height: 1.3; }
+    .phase-mini { font-size: 12px; color: var(--ink-sec); line-height: 1.45; }
+    .phase-detail {
+      margin-top: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 20px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    }
+    .phase-detail h4 { margin: 0 0 8px; font-size: 13px; color: var(--ink-muted); letter-spacing: 0.04em; }
+    .phase-detail ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink-sec); }
+    .phase-detail li + li { margin-top: 5px; }
+
+    /* Footer */
+    .footer-cta {
+      background: var(--ink); color: #fff; border-radius: 22px; padding: 30px 34px;
+      display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+    }
+    .footer-cta h3 { margin: 0 0 6px; font-size: 20px; }
+    .footer-cta p { margin: 0; color: rgba(255,255,255,0.76); font-size: 14px; max-width: 620px; }
+    .footer-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .footer-btns a {
+      text-decoration: none; padding: 10px 18px; border-radius: 12px; font-size: 13.5px; font-weight: 650;
+      background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+    }
+    .footer-btns a.light { background: #fff; color: var(--ink); border-color: #fff; }
+    .footer-btns a:hover { opacity: 0.92; }
+
+    footer { text-align: center; color: var(--ink-muted); font-size: 12.5px; padding-top: 8px; }
+
+    @media (max-width: 960px) {
+      .kpi-grid, .constellation-grid, .phase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .shot-card, .demo-grid, .limits-strip, .phase-detail { grid-template-columns: 1fr; }
+      .demo-page { border-right: none; border-bottom: 1px solid var(--border); }
+      .bar-row { grid-template-columns: 1fr; gap: 6px; }
+      .bar-val { text-align: left; }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 24px 20px; }
+      .kpi-grid, .constellation-grid, .phase-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Council AI · AI-Native Builder 作品展示</span>
+      </div>
+      <nav class="nav-right">
+        <a class="nav-link" href="#demo">实拍与模拟</a>
+        <a class="nav-link" href="#architecture">架构与 16 角色</a>
+        <a class="nav-link" href="#benchmarks">实测与边界</a>
+        <a class="nav-link" href="#evolution">演进脉络</a>
+        <!-- 粘贴 Notion 复盘页后，可将 Notion 按钮替换为你的 Notion 公开 URL -->
+        <a class="cta-mini" href="https://github.com/a747336684/council-ai/blob/main/docs/deep-dive.md" target="_blank" rel="noopener noreferrer">Notion 深度复盘 ↗</a>
+        <a class="cta-mini primary" href="https://github.com/a747336684/council-ai" target="_blank" rel="noopener noreferrer">GitHub 源码（136/136）</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. HERO -->
+    <section class="hero">
+      <div class="badge-row">
+        <span class="pill accent">2026.07.14 — 2026.08.05 · 本地单进程架构</span>
+        <span class="pill">AI-Native Builder · 架构裁剪 / 契约冻结 / 日志归因 + Agent 协同编码</span>
+        <span class="pill emerald">136 项单元测试全绿 · 246 个真实任务节点验证</span>
+      </div>
+      <h1>单模型答不深还会静默翻车？我搭了一套 16 角色多模型专家议会系统</h1>
+      <p class="hero-lead">
+        面对“无原生 Function Calling、无 JSON Mode、采样参数失效且 <code>system</code> 指令会被上游丢弃”的受限纯文本接口，我主导构建了本地多模型协作工作台 <strong>Council AI</strong>：
+        路由自动集结最多 <strong>8 个模型家族、16 个分工角色</strong> 隔离作答，再经批判、匿名洗牌盲评（<code>veto</code> 剔除残次候选）与全故障跨模型自愈，输出一份明显超越单模型的可靠终稿。
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn primary" href="https://github.com/a747336684/council-ai" target="_blank" rel="noopener noreferrer">GitHub 仓库与脱敏日志（136 passed） ↗</a>
+        <a class="btn accent" href="https://github.com/a747336684/council-ai/blob/main/docs/deep-dive.md" target="_blank" rel="noopener noreferrer">阅读完整深度复盘页（Notion 版） ↗</a>
+        <a class="btn" href="#demo">查看真实界面 &amp; 60 秒交互演示 ↓</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">多裁判盲评质量提升</div>
+          <div class="kpi-val emerald">约 +10%</div>
+          <div class="kpi-sub">经多家 LLM 多轮盲评对比，显著优于单独调用最顶尖大模型</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">全故障自愈节点成功率</div>
+          <div class="kpi-val accent">100%</div>
+          <div class="kpi-sub">69/69 节点零失败（较换模前 95.4% 提升，4 次自动跨家族救活）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">高危实战坏例拦截率</div>
+          <div class="kpi-val">4 / 4</div>
+          <div class="kpi-sub">实战中 100% 在综合前 veto 截断、只回开场白与虚构指标的候选</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">真并行全议会提速</div>
+          <div class="kpi-val">32.8 分钟</div>
+          <div class="kpi-sub">3 轮 44 节点从伪并行 50–60 分钟压至 32.8 分钟，输出万字级方案</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. REAL SCREENSHOT + 60s LIVE COUNCIL SIMULATOR -->
+    <section id="demo">
+      <div class="section-head">
+        <span class="section-tag">01 · 真实界面实拍 × 60 秒议会过程模拟器</span>
+        <h2>30 秒看懂“议会开会”是怎么拦住翻车并自愈交付的</h2>
+        <p class="section-desc">上方为零构建单文件前端的真实渲染截图；下方可点击“▶ 一键播放 60 秒议会全流程”或手动切换 5 个关键节点，实时观察台前幕后的 SSE 事件流。</p>
+      </div>
+
+      <div class="shot-card">
+        <div class="shot-frame">
+          <img src="./assets/council-ui-preview.png" alt="Council AI 真实界面截图：左侧 Star/Recents 侧栏、多专家状态芯片与 Markdown 终稿" loading="lazy" />
+        </div>
+        <div class="shot-meta">
+          <span class="demo-tag good">零构建单文件本地界面实拍</span>
+          <h3>Claude 风格侧栏 × 多家族专家议事流</h3>
+          <p><code>web/dist/index.html</code> 由 FastAPI 同源静态托管，无需 Node 构建即可秒开使用，所有会话与事件全量持久化于本地 SQLite。</p>
+          <ul class="shot-points">
+            <li><strong>可折叠专家议事区</strong>：点击头像平滑收纳/展开 16 角色与对应模型状态，绝不遮挡正文阅读</li>
+            <li><strong>断点续传不丢流</strong>：全量 SSE 事件先落库后推送，刷新或切换标签页支持 <code>Last-Event-ID</code> 无缝接续</li>
+            <li><strong>多轮原子重写</strong>：支持就地编辑历史问题、重做最近回答，以及 <code>Star / Recents</code> 与未读提醒</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="demo-shell">
+        <div class="demo-toolbar">
+          <div class="demo-dots">
+            <span></span><span></span><span></span>
+            <span class="url-bar">127.0.0.1:8000 · 真实轨迹交互回放（Run #18 / #21）</span>
+          </div>
+          <div class="toolbar-right">
+            <div class="tab-bar" id="demoTabs">
+              <button class="tab-btn" data-step="0" type="button">① 路由规划</button>
+              <button class="tab-btn" data-step="1" type="button">② 隔离求解</button>
+              <button class="tab-btn" data-step="2" type="button">③ 批判与自愈</button>
+              <button class="tab-btn" data-step="3" type="button">④ 盲评 VETO</button>
+              <button class="tab-btn active" data-step="4" type="button">⑤ 流式终稿</button>
+            </div>
+            <button class="play-btn" id="playSimBtn" type="button">▶ 播放 60 秒全流程</button>
+          </div>
+        </div>
+        <div class="sim-progress-track"><div class="sim-progress-bar" id="simProgress" style="width:100%;"></div></div>
+        <div class="demo-grid">
+          <div class="demo-page" id="demoPage"></div>
+          <div class="demo-side" id="demoSide"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ARCHITECTURE + INTERACTIVE 16-ROLE CONSTELLATION -->
+    <section id="architecture">
+      <div class="section-head">
+        <span class="section-tag">02 · 核心编排架构 × 16 角色动态点亮图</span>
+        <h2>受限纯文本接口上的 7 阶段 DAG + 三档动态点亮矩阵</h2>
+        <p class="section-desc">所有请求先经参数剥离与消息拍平穿透网关；下方切换三种工作模式，直观查看对应激活的角色与模型（点击任意角色卡可查看完整三档梯队）。</p>
+      </div>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 1060 292" role="img" aria-label="Council AI 七阶段编排与全故障跨模型自愈架构图">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#6f6a61" />
+            </marker>
+            <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#b4690e" />
+            </marker>
+          </defs>
+
+          <rect x="16" y="20" width="184" height="84" rx="14" fill="#faf9f6" stroke="#cfc9bc" stroke-width="1.5"/>
+          <text x="108" y="48" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d1c19">① 双层路由 + Planner</text>
+          <text x="108" y="69" text-anchor="middle" font-size="11.5" fill="#57534c">gemini-3.5-flash / opus-4.8</text>
+          <text x="108" y="88" text-anchor="middle" font-size="11.5" fill="#57534c">难度分级 · 验收标准 &amp; Rubric</text>
+
+          <line x1="200" y1="62" x2="232" y2="62" stroke="#6f6a61" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+          <rect x="236" y="20" width="212" height="84" rx="14" fill="#f3f0fc" stroke="#d7cef2" stroke-width="1.7"/>
+          <text x="342" y="48" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4c3f7a">② 多家族专家隔离求解</text>
+          <text x="342" y="69" text-anchor="middle" font-size="11.5" fill="#57534c">GPT-5.6 / Opus-4.8 / DeepSeek</text>
+          <text x="342" y="88" text-anchor="middle" font-size="11.5" fill="#57534c">Gemini-3.1 / GLM-5.2 · 互不可见</text>
+
+          <line x1="448" y1="62" x2="480" y2="62" stroke="#6f6a61" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+          <rect x="484" y="20" width="194" height="84" rx="14" fill="#faf9f6" stroke="#cfc9bc" stroke-width="1.5"/>
+          <text x="581" y="48" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d1c19">③ 批判与客观验证</text>
+          <text x="581" y="69" text-anchor="middle" font-size="11.5" fill="#57534c">Critic · Reviewer · Verifier</text>
+          <text x="581" y="88" text-anchor="middle" font-size="11.5" fill="#57534c">找漏洞 · 对照约束与安全门</text>
+
+          <line x1="678" y1="62" x2="710" y2="62" stroke="#6f6a61" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+          <rect x="714" y="20" width="166" height="84" rx="14" fill="#edf8f3" stroke="#b7e3cf" stroke-width="1.7"/>
+          <text x="797" y="48" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b7a52">④ 匿名洗牌盲评</text>
+          <text x="797" y="69" text-anchor="middle" font-size="11.5" fill="#214033">隐藏模型洗牌 C1..Cn</text>
+          <text x="797" y="88" text-anchor="middle" font-size="11.5" fill="#214033">双 Judge 打分 + 硬性 veto</text>
+
+          <line x1="880" y1="62" x2="910" y2="62" stroke="#6f6a61" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+          <rect x="914" y="20" width="130" height="84" rx="14" fill="#edf8f3" stroke="#1b7a52" stroke-width="1.8"/>
+          <text x="979" y="48" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1b7a52">⑤ 综合 &amp; 终审</text>
+          <text x="979" y="69" text-anchor="middle" font-size="11.5" fill="#214033">Synthesizer 流式</text>
+          <text x="979" y="88" text-anchor="middle" font-size="11.5" fill="#214033">Auditor 盖章 / 跨轮选优</text>
+
+          <path d="M 342 104 L 342 146 L 680 146 L 680 176" fill="none" stroke="#b4690e" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-amber)"/>
+          <path d="M 581 104 L 581 146" fill="none" stroke="#b4690e" stroke-width="1.8" stroke-dasharray="5,4"/>
+          <path d="M 797 104 L 797 146 L 680 146" fill="none" stroke="#b4690e" stroke-width="1.8" stroke-dasharray="5,4"/>
+          <text x="530" y="138" text-anchor="middle" font-size="12" font-weight="650" fill="#b4690e">任意角色遇到 504 / 超时 / 传输中断 / JSON 拒答 → 自动触发跨模型自愈</text>
+
+          <rect x="16" y="180" width="320" height="92" rx="14" fill="#faf9f6" stroke="#cfc9bc" stroke-width="1.5"/>
+          <text x="176" y="208" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1d1c19">受限网关硬化层（sanitize + gateway）</text>
+          <text x="176" y="230" text-anchor="middle" font-size="12" fill="#57534c">• 剥离 11 项无效采样参数 · 拍平 system+user</text>
+          <text x="176" y="250" text-anchor="middle" font-size="12" fill="#57534c">• 信号量外退避（Retry-After）· 工作区拒答重写</text>
+
+          <rect x="364" y="180" width="340" height="92" rx="14" fill="#fef7eb" stroke="#f3d7a4" stroke-width="1.7"/>
+          <text x="534" y="208" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b4690e">梯队换模 + 3 步 JSON 抢救器</text>
+          <text x="534" y="230" text-anchor="middle" font-size="12" fill="#6c4106">• 平衡括号提取 → 字段类型强转 → 1 次纠偏重问</text>
+          <text x="534" y="250" text-anchor="middle" font-size="12" fill="#6c4106">• 仍失败沿 ROLE_MODEL_LADDER 切至备用家族</text>
+
+          <rect x="732" y="180" width="312" height="92" rx="14" fill="#f3f0fc" stroke="#d7cef2" stroke-width="1.7"/>
+          <text x="888" y="208" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4c3f7a">SQLite 事件日志 + 真并行多轮</text>
+          <text x="888" y="230" text-anchor="middle" font-size="12" fill="#57534c">• 每轮独立 Client 真并行 · Meta-Judge 盲选终稿</text>
+          <text x="888" y="250" text-anchor="middle" font-size="12" fill="#57534c">• SSE 先落库后推 · Last-Event-ID 断线续传</text>
+        </svg>
+      </div>
+
+      <div class="constellation-card">
+        <div class="constellation-top">
+          <div>
+            <strong style="font-size:15.5px;">三档模式 × 16 角色点亮图</strong>
+            <span style="display:block; font-size:12.5px; color:var(--ink-sec);">18 个可用模型（覆盖 8 大模型家族）按角色梯队分配；点击角色查看完整三档模型。</span>
+          </div>
+          <div class="tab-bar" id="modeTabs">
+            <button class="tab-btn" data-mode="balanced" type="button">Balanced 默认</button>
+            <button class="tab-btn" data-mode="expert" type="button">Expert 深度</button>
+            <button class="tab-btn active" data-mode="council" type="button">Expert Council 全议会</button>
+          </div>
+        </div>
+        <div class="constellation-grid" id="constellationGrid"></div>
+        <div class="role-inspector" id="roleInspector"></div>
+      </div>
+    </section>
+
+    <!-- 4. BENCHMARKS & HONEST LIMITS -->
+    <section id="benchmarks">
+      <div class="section-head">
+        <span class="section-tag">03 · 实测对比 × 坦诚暴露边界</span>
+        <h2>上线后到底稳不稳？有哪些未解决的短板？</h2>
+        <p class="section-desc">以下数据提取自本地数据库 21 次真实运行（246 个节点）与脱敏仓库 136 项单元测试，核心边界直接摊开说明。</p>
+      </div>
+
+      <div class="card">
+        <div class="tab-bar" id="chartTabs" style="margin-bottom:16px;">
+          <button class="tab-btn active" data-chart="reliability" type="button">可靠性与真并行提速对比</button>
+          <button class="tab-btn" data-chart="veto" type="button">高危实战坏例拦截实录</button>
+        </div>
+        <div id="chartBody"></div>
+        <p id="chartNote" style="margin:14px 0 0; font-size:13px; color:var(--ink-sec);"></p>
+
+        <div class="limits-strip">
+          <div class="limit-item">
+            <strong>① +10% 盲评缺逐题原始分表</strong>
+            多家 LLM 多轮裁判确证综合质量提升约 +10%，但当时偏重产品推进未落盘静态分表，正计划脚本化固化。
+          </div>
+          <div class="limit-item">
+            <strong>② Final Auditor 偏“老好人”</strong>
+            全库 18 份终审报告中 17 份直接放行，0 次真正触发二次修复，后续需增加强制缺陷清单与扣分规则。
+          </div>
+          <div class="limit-item">
+            <strong>③ 误砍 Quick 档导致轻任务慢</strong>
+            “你好”在 Balanced 下仍跑 124.5 秒，且关键词子串路由会把“不写实现代码”误判为编码任务（详见 Notion 深度页）。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EVOLUTION TIMELINE -->
+    <section id="evolution">
+      <div class="section-head">
+        <span class="section-tag">04 · 23 天核心演进脉络（2026.07.14 — 2026.08.05）</span>
+        <h2>从企业级重 PRD 裁剪为极速落地的四步关键演进</h2>
+        <p class="section-desc">点击任一阶段查看关键改动与解决的痛点（完整版本表与反直觉复盘见深度文档）。</p>
+      </div>
+
+      <div class="phase-grid" id="phaseGrid"></div>
+      <div class="phase-detail" id="phaseDetail"></div>
+    </section>
+
+    <!-- 6. FOOTER CTA -->
+    <section class="footer-cta">
+      <div>
+        <h3>想抽查源码、脱敏日志，或深挖反直觉取舍与 246 个节点取证？</h3>
+        <p>本页聚焦 30–60 秒核心价值与交互演示；4 篇深度决策洞察与完整附录位于深度复盘页，脱敏代码、136 项全绿单测与 `samples/` 真实日志位于 GitHub 仓库。</p>
+      </div>
+      <div class="footer-btns">
+        <a class="light" href="https://github.com/a747336684/council-ai" target="_blank" rel="noopener noreferrer">访问 GitHub 脱敏仓库 ↗</a>
+        <a href="https://github.com/a747336684/council-ai/blob/main/docs/deep-dive.md" target="_blank" rel="noopener noreferrer">打开 Notion 深度复盘页 ↗</a>
+      </div>
+    </section>
+
+    <footer>
+      Council AI · 136/136 离线单元测试全绿通过 · 脱敏运行轨迹位于 GitHub <code>samples/</code> 目录供直接验真
+    </footer>
+  </main>
+
+  <script>
+    const simSteps = [
+      {
+        tagClass: "mid",
+        tagText: "Step 1 · 双层路由 & Planner（约 0–6s）",
+        title: "先定难度、预算与验收 Rubric，再发散答题",
+        desc: "Router 先用启发式保底，再用 gemini-3.5-flash 精修难度与编码意图；随后 Planner（opus-4.8）拆解硬性验收标准与盲评权重。",
+        pct: 20,
+        pageHtml: `
+          <div class="sim-q"><strong>用户提问：</strong>用 Python 设计一个评估多模型完成特定工作流性价比的系统，要求兼容受限纯文本接口且具备统计学防作弊能力。</div>
+          <div class="chip-pool">
+            <span class="sim-chip ok">Router · gemini-3.5-flash ✓</span>
+            <span class="sim-chip ok">Planner · opus-4.8 ✓</span>
+          </div>
+          <div class="sim-box warn">
+            <strong>Planner 输出验收标准 &amp; Rubric：</strong><br/>
+            • 难度判定：<code>extreme</code> → 激活 <strong>3 轮真并行 Expert Council</strong>（独立 Client）；<br/>
+            • 权重分配：correctness 0.27 · completeness 0.23 · risk_control 0.22 · actionability 0.18 · clarity 0.10。
+          </div>
+        `,
+        logs: [
+          { cls: "", ev: "run.created", msg: "mode=expert_council, rounds=3 (auto)" },
+          { cls: "", ev: "council.plan", msg: "parallel=true, candidates=5, tier=0/1/2" },
+          { cls: "", ev: "council.round_started", msg: "round=1,2,3 concurrently dispatched" },
+          { cls: "", ev: "agent.completed", msg: "planner (opus-4.8) emitted plan_dag" }
+        ]
+      },
+      {
+        tagClass: "mid",
+        tagText: "Step 2 · 多家族隔离并行求解（约 6–25s）",
+        title: "5 个不同模型家族互不可见，各自输出 Markdown 方案",
+        desc: "所有候选仅见用户问题与验收标准，彼此完全隔离，防止群体锚定效应；同时剥离 11 项无效采样参数并拍平 system 消息穿透网关。",
+        pct: 40,
+        pageHtml: `
+          <div class="sim-q"><strong>Stage 3 · 隔离并行求解池（强制 ≥ 2 模型家族，互不可见）</strong></div>
+          <div class="chip-pool">
+            <span class="sim-chip ok">首席推理 · gpt-5.6-sol ✓</span>
+            <span class="sim-chip ok">首席 Coder · opus-4.8 ✓</span>
+            <span class="sim-chip ok">第一性原理 · deepseek-v4-pro ✓</span>
+            <span class="sim-chip ok">通用专家 C · gemini-3.1-pro ✓</span>
+            <span class="sim-chip ok">中文长文 · glm-5.2 ✓</span>
+          </div>
+          <div class="sim-box">
+            <strong>为什么隔离？</strong><br/>
+            第一轮不共享中间观点：<code>gpt-5.6-sol</code> 偏重统计配平，<code>deepseek-v4-pro</code> 拆解成本定义漏洞，<code>opus-4.8</code> 补全工程契约——保留真正异构的思路材料。
+          </div>
+        `,
+        logs: [
+          { cls: "", ev: "agent.started", msg: "5 isolated candidates across 5 families" },
+          { cls: "", ev: "gateway.sanitize", msg: "stripped 11 params, flattened user prompt" },
+          { cls: "", ev: "agent.completed", msg: "cand-1..5 streamed Markdown artifacts" }
+        ]
+      },
+      {
+        tagClass: "mid",
+        tagText: "Step 3 · 批判审查 + 全故障跨模型自愈（约 25–40s）",
+        title: "遇到 504 或拒绝输出 JSON？自动沿着梯队换模型救活",
+        desc: "Run #21 真实回放：R3 Planner 与 Code Reviewer 使用 sonnet-5 时均拒绝吐出 JSON；系统自动触发 agent.model_switched 切换至 opus-4.8 / opus-4.7 一次通过。",
+        pct: 60,
+        pageHtml: `
+          <div class="sim-q"><strong>Stage 4 · 批判验证 &amp; 全故障自愈（Run #21 真实事件回放）</strong></div>
+          <div class="chip-pool">
+            <span class="sim-chip swap">R3 Planner：sonnet-5 无 JSON → 自动换模 opus-4.8 ✓</span>
+            <span class="sim-chip swap">Reviewer：sonnet-5 无 JSON → 自动换模 opus-4.7 ✓</span>
+            <span class="sim-chip ok">Critic · opus-4.7 ✓</span>
+            <span class="sim-chip ok">Verifier · sonnet-4.6 ✓</span>
+          </div>
+          <div class="sim-box warn">
+            <strong>自愈策略（08-05 升级）：</strong><br/>
+            不再局限于“格式错才换模型”——任何 <code>504</code>、传输中断、超时、空回或 JSON 解析失败，一律触发跨模型热备重跑，多 Agent 节点成功率达到 <strong>100%（69/69）</strong>。
+          </div>
+        `,
+        logs: [
+          { cls: "err", ev: "parse.retry", msg: "sonnet-5: no JSON object found (2 attempts)" },
+          { cls: "warn", ev: "agent.model_switched", msg: "r3:planner sonnet-5 -> opus-4.8" },
+          { cls: "warn", ev: "agent.model_switched", msg: "code_reviewer sonnet-5 -> opus-4.7" },
+          { cls: "", ev: "agent.completed", msg: "critic & verifier validated constraints" }
+        ]
+      },
+      {
+        tagClass: "bad",
+        tagText: "Step 4 · 匿名洗牌盲评 VETO（约 40–52s）",
+        title: "隐藏模型身份打乱为 C1..Cn，直接否决截断与编造数字",
+        desc: "Run #18 / #21 真实裁判实录：即使来自顶级模型家族，一旦出现文末截断、仅回一句话摘要或凭空虚构 DAU/营收数据，双 Judge 直接 veto 淘汰。",
+        pct: 80,
+        pageHtml: `
+          <div class="sim-q"><strong>Stage 5 · 匿名洗牌盲评池（剥离模型与角色，随机重命名为 C1..C5）</strong></div>
+          <div class="chip-pool">
+            <span class="sim-chip ok">C1 · 覆盖最全（保留）</span>
+            <span class="sim-chip ok">C2 · 架构最优（Top 1）</span>
+            <span class="sim-chip ok">C3 · 证据最规范（保留）</span>
+            <span class="sim-chip veto">C4 · 文末截断（VETO）</span>
+            <span class="sim-chip veto">C5 · 仅一句话 / 虚构指标（VETO）</span>
+          </div>
+          <div class="sim-box bad">
+            <strong>真实盲评裁决摘要（Run #18 / #21）：</strong><br/>
+            • <strong>Run #21</strong>：“C5 仅为一句话摘要，未回答核心问题，触发否决。”<br/>
+            • <strong>Run #18</strong>：“C4 文末被截断，PRD 不完整，触发 veto；C5 含未验证的具体金额与 DAU 数字，予以否决。”
+          </div>
+        `,
+        logs: [
+          { cls: "", ev: "pipeline.anonymize", msg: "shuffled 5 answers into C1..C5" },
+          { cls: "", ev: "judge.completed", msg: "judge-1 (gpt-5.6-sol) ranked top & vetoed" },
+          { cls: "", ev: "judge.completed", msg: "judge-2 (opus-4.7) confirmed C4/C5 veto" }
+        ]
+      },
+      {
+        tagClass: "good",
+        tagText: "Step 5 · 流式综合 + 跨轮优选终稿（约 52–60s）",
+        title: "融合优胜观点重写终稿，实测质量比单用顶尖模型高约 +10%",
+        desc: "Synthesizer 仅读取匿名优胜材料、高严重性 Critic 建议与 Judge 指导，流式重写终稿；多轮全议会最后由 Meta-Judge 选出最佳轮次交付。",
+        pct: 100,
+        pageHtml: `
+          <div class="sim-q"><strong>Stage 6–7 · Synthesizer 综合 + Final Auditor 盖章 + Meta-Judge 优选</strong></div>
+          <div class="chip-pool">
+            <span class="sim-chip ok">Synthesizer · opus-4.8 流式输出 ✓</span>
+            <span class="sim-chip ok">Auditor · sonnet-4.6 通过 ✓</span>
+            <span class="sim-chip ok">44 / 44 节点零失败 ✓</span>
+          </div>
+          <div class="sim-box">
+            <strong>最终交付实况（Run #21 · 32.8 分钟完成 3 轮 44 节点）：</strong><br/>
+            输出 <strong>11,560 字</strong> 完整系统设计方案，全部 SSE 事件已落盘 SQLite 支持 <code>Last-Event-ID</code> 续传；经多家 LLM 多轮裁判对比，综合质量较单顶尖模型提升约 <strong>+10%</strong>。
+          </div>
+        `,
+        logs: [
+          { cls: "", ev: "council.round_finished", msg: "round 1/2/3 all completed (44/44)" },
+          { cls: "", ev: "meta_judge.selected", msg: "picked highest-scoring round answer" },
+          { cls: "", ev: "run.completed", msg: "11,560 chars persisted to SQLite" }
+        ]
+      }
+    ];
+
+    const demoTabsEl = document.getElementById("demoTabs");
+    const demoPageEl = document.getElementById("demoPage");
+    const demoSideEl = document.getElementById("demoSide");
+    const simProgressEl = document.getElementById("simProgress");
+    const playSimBtn = document.getElementById("playSimBtn");
+    let activeStep = 4;
+    let simTimer = null;
+
+    function renderDemo() {
+      const s = simSteps[activeStep];
+      simProgressEl.style.width = s.pct + "%";
+      demoPageEl.innerHTML = s.pageHtml;
+      demoSideEl.innerHTML = `
+        <div>
+          <span class="demo-tag ${s.tagClass}">${s.tagText}</span>
+          <h3>${s.title}</h3>
+          <p>${s.desc}</p>
+        </div>
+        <div class="sse-console">
+          <div class="sse-head">SSE Event Stream (SQLite Persisted)</div>
+          ${s.logs.map(l => `<div class="sse-line"><span class="sse-ev ${l.cls}">${l.ev}</span><span>${l.msg}</span></div>`).join("")}
+        </div>
+      `;
+      demoTabsEl.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", Number(b.dataset.step) === activeStep);
+      });
+    }
+    demoTabsEl.querySelectorAll(".tab-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        if (simTimer) { clearInterval(simTimer); simTimer = null; playSimBtn.textContent = "▶ 播放 60 秒全流程"; }
+        activeStep = Number(b.dataset.step);
+        renderDemo();
+      });
+    });
+    playSimBtn.addEventListener("click", () => {
+      if (simTimer) {
+        clearInterval(simTimer);
+        simTimer = null;
+        playSimBtn.textContent = "▶ 播放 60 秒全流程";
+        return;
+      }
+      activeStep = 0;
+      renderDemo();
+      playSimBtn.textContent = "⏸ 演示中…（点击停止）";
+      simTimer = setInterval(() => {
+        if (activeStep >= simSteps.length - 1) {
+          clearInterval(simTimer);
+          simTimer = null;
+          playSimBtn.textContent = "▶ 重新播放全流程";
+          return;
+        }
+        activeStep += 1;
+        renderDemo();
+      }, 2200);
+    });
+    renderDemo();
+
+    /* 16-Role Dynamic Constellation */
+    const lanes = [
+      {
+        title: "① 路由与规划（2 角色）",
+        roles: [
+          { id: "router", zh: "Router 路由器", modes: ["balanced", "expert", "council"], ladder: ["gemini-3.5-flash", "gpt-5.4", "kimi-k2.6"], desc: "难度分级、编码识别与预算控制" },
+          { id: "planner", zh: "Planner 规划器", modes: ["balanced", "expert", "council"], ladder: ["opus-4.8", "gpt-5.6-sol", "sonnet-5"], desc: "拆解验收标准与盲评权重 Rubric" }
+        ]
+      },
+      {
+        title: "② 隔离求解池（8 角色）",
+        roles: [
+          { id: "chief_reasoner", zh: "首席综合推理", modes: ["balanced", "expert", "council"], ladder: ["gpt-5.6-sol", "opus-4.8", "deepseek-v4-pro"], desc: "跨领域复杂问题主力推理候选" },
+          { id: "expert_a", zh: "通用专家 A", modes: ["balanced", "expert", "council"], ladder: ["gpt-5.5", "gpt-5.4", "gpt-5.2"], desc: "速度与能力均衡候选" },
+          { id: "expert_b", zh: "通用专家 B", modes: ["balanced", "expert", "council"], ladder: ["sonnet-5", "sonnet-4.6", "opus-4.6"], desc: "异构家族独立视角候选" },
+          { id: "expert_c", zh: "通用专家 C", modes: ["expert", "council"], ladder: ["gemini-3.1-pro", "gemini-3.5-flash"], desc: "第三模型家族独立视角候选" },
+          { id: "first_principles", zh: "第一性原理 / 反方", modes: ["expert", "council"], ladder: ["deepseek-v4-pro", "grok-4.3", "spacexai-4.5"], desc: "第一性原理拆解与非共识反方" },
+          { id: "longform_zh", zh: "中文长文专家", modes: ["council"], ladder: ["glm-5.2", "kimi-k2.6"], desc: "中文深度表达与结构化长文" },
+          { id: "lead_coder", zh: "首席 Coder", modes: ["expert", "council"], ladder: ["opus-4.8", "gpt-5.6-sol", "kimi-k2.7-code"], desc: "跨文件架构与疑难代码（编码任务激活）" },
+          { id: "module_coder", zh: "模块 Coder", modes: ["council"], ladder: ["kimi-k2.7-code", "gpt-5.4", "grok-build-0.1"], desc: "单模块并行实现（编码任务激活）" }
+        ]
+      },
+      {
+        title: "③ 批判与验证（3 角色）",
+        roles: [
+          { id: "critic", zh: "Critic 批判者", modes: ["balanced", "expert", "council"], ladder: ["opus-4.7", "deepseek-v4-pro", "glm-5.2"], desc: "找假设漏洞与遗漏，不直接重写" },
+          { id: "code_reviewer", zh: "代码 Reviewer", modes: ["expert", "council"], ladder: ["sonnet-5", "opus-4.7", "deepseek-v4-pro"], desc: "异源代码审查（编码任务激活）" },
+          { id: "verifier", zh: "Verifier 验证", modes: ["expert", "council"], ladder: ["sonnet-4.6", "gpt-5.4", "deepseek-v4-pro"], desc: "对照事实、Schema 与约束客观验证" }
+        ]
+      },
+      {
+        title: "④ 盲评与收束（3 角色）",
+        roles: [
+          { id: "judge", zh: "Judge Panel (×2)", modes: ["balanced", "expert", "council"], ladder: ["gpt-5.6-sol", "opus-4.7", "gemini-3.1-pro"], desc: "≥2 家族洗牌盲评打分与 veto" },
+          { id: "synthesizer", zh: "Synthesizer 综合", modes: ["balanced", "expert", "council"], ladder: ["opus-4.8", "gpt-5.6-sol", "sonnet-5"], desc: "融合匿名候选与批评重写终稿" },
+          { id: "auditor", zh: "Final Auditor 终审", modes: ["balanced", "expert", "council"], ladder: ["sonnet-4.6", "gpt-5.4", "gemini-3.5-flash"], desc: "终审盖章与至多 1 轮定向修复" }
+        ]
+      }
+    ];
+
+    const modeTabsEl = document.getElementById("modeTabs");
+    const constellationGridEl = document.getElementById("constellationGrid");
+    const roleInspectorEl = document.getElementById("roleInspector");
+    let activeMode = "council";
+    let selectedRoleId = "judge";
+
+    function findRole(id) {
+      for (const l of lanes) for (const r of l.roles) if (r.id === id) return r;
+      return lanes[0].roles[0];
+    }
+
+    function renderConstellation() {
+      constellationGridEl.innerHTML = lanes.map(lane => `
+        <div class="lane-col">
+          <div class="lane-title">${lane.title}</div>
+          ${lane.roles.map(r => {
+            const isLit = r.modes.includes(activeMode);
+            const isSel = r.id === selectedRoleId;
+            return `
+              <button type="button" class="role-pill ${isLit ? 'lit' : 'dim'} ${isSel ? 'selected' : ''}" data-role="${r.id}">
+                <span class="role-pill-name"><span>${r.zh}</span><span>${isLit ? '●' : '○'}</span></span>
+                <span class="role-pill-model">${r.ladder[0]}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `).join("");
+
+      const cur = findRole(selectedRoleId);
+      roleInspectorEl.innerHTML = `
+        <div><strong>${cur.zh}</strong>（<code>${cur.id}</code>）· ${cur.desc}</div>
+        <div>
+          Index 0 首选 <code>${cur.ladder[0]}</code>
+          ${cur.ladder[1] ? ` → Index 1 <code>${cur.ladder[1]}</code>` : ""}
+          ${cur.ladder[2] ? ` → Index 2 <code>${cur.ladder[2]}</code>` : ""}
+        </div>
+      `;
+
+      constellationGridEl.querySelectorAll(".role-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedRoleId = btn.dataset.role;
+          renderConstellation();
+        });
+      });
+    }
+    modeTabsEl.querySelectorAll(".tab-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        modeTabsEl.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        activeMode = b.dataset.mode;
+        renderConstellation();
+      });
+    });
+    renderConstellation();
+
+    /* Benchmarks Charts */
+    const charts = {
+      reliability: {
+        note: "说明：运行统计来自本地 SQLite（21 次运行 / 246 个节点）；+10% 质量增益来自项目期多家 LLM 多轮裁判盲评对比。",
+        rows: [
+          { label: "全故障自愈后节点成功率", sub: "08-01 ~ 08-05 多 Agent 完成运行（含 4 次跨模型自动救活）", val: "100% (69/69)", pct: 100, cls: "emerald" },
+          { label: "自愈上线前节点成功率", sub: "07-16 ~ 07-22 多 Agent 完成运行（共 7 个节点失败）", val: "95.4% (144/151)", pct: 95.4, cls: "muted" },
+          { label: "高危实战坏例 veto 拦截率", sub: "Run #15 / #16 / #18 / #21 均在综合前精准剔除残次候选", val: "100% (4/4)", pct: 100, cls: "emerald" },
+          { label: "真并行提速（44 节点全议会）", sub: "从共用 Client 伪并行（50.7–60.0 min）降至独立 Client 真并行", val: "32.8 分钟 (-45%)", pct: 58, cls: "accent" },
+          { label: "多裁判对比单顶尖大模型", sub: "多家 LLM 多轮盲评实测综合回答质量提升", val: "约 +10%", pct: 75, cls: "emerald" }
+        ]
+      },
+      veto: {
+        note: "说明：所有样本均已脱敏并保存在 GitHub 仓库 samples/ 目录，可供技术负责人直接抽查原始结构。",
+        rows: [
+          { label: "Run #21 · LLM 性价比评测系统", sub: "匿名 C5 仅输出一句话摘要被 veto；2 次 sonnet-5 拒吐 JSON 被自动救活", val: "44/44 全绿", pct: 100, cls: "emerald" },
+          { label: "Run #18 · 《言灵城》商业策划", sub: "匿名 C4 文末截断、C5 凭空捏造 DAU 与营收数字，双双被盲评否决", val: "C4 & C5 VETO", pct: 92, cls: "emerald" },
+          { label: "Run #16 · AI 产品战略咨询", sub: "匿名 C3 未作答被 veto；暴露 opus-4.8 遇 504 未换模缺陷，催生 08-05 自愈", val: "C3 VETO", pct: 86, cls: "accent" },
+          { label: "Run #15 · 编码框架升级咨询", sub: "匿名 C2 仅输出开场白无实质内容被 veto，产出 1.14 万字架构方案", val: "C2 VETO", pct: 88, cls: "emerald" },
+          { label: "坦诚边界：Final Auditor 放水", sub: "全库 18 份 audit_report 中 17 份直接 pass，0 次触发 repair_required", val: "0 次修复", pct: 24, cls: "rose" }
+        ]
+      }
+    };
+
+    const chartTabsEl = document.getElementById("chartTabs");
+    const chartBodyEl = document.getElementById("chartBody");
+    const chartNoteEl = document.getElementById("chartNote");
+    let activeChart = "reliability";
+
+    function renderChart() {
+      const c = charts[activeChart];
+      chartBodyEl.innerHTML = c.rows.map(r => `
+        <div class="bar-row">
+          <div class="bar-label">${r.label}<span class="bar-sub">${r.sub}</span></div>
+          <div class="bar-track"><div class="bar-fill ${r.cls}" style="width:${r.pct}%"></div></div>
+          <div class="bar-val">${r.val}</div>
+        </div>
+      `).join("");
+      chartNoteEl.textContent = c.note;
+    }
+    chartTabsEl.querySelectorAll(".tab-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        chartTabsEl.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        activeChart = b.dataset.chart;
+        renderChart();
+      });
+    });
+    renderChart();
+
+    /* 4-Phase Evolution */
+    const phases = [
+      {
+        date: "07-14 — 07-15",
+        title: "① 架构大裁剪与 L0–L3 硬化",
+        mini: "放弃云端重栈 + 网关探测",
+        did: [
+          "拍板将主 PRD 从 PG/Redis/Next.js 裁剪为单进程 FastAPI + SQLite",
+          "L0 冻结 5 大核心 Pydantic Schema 与建表脚本",
+          "L1–L3 实现信号量外退避客户端、禁止 11 项参数、实探 26 模型并启用 18 模型"
+        ],
+        solved: [
+          "个人开发零运维即可启动，彻底避开分布式中间件复杂度",
+          "解决硬编码模型名失真与上游限流占死并发槽的问题"
+        ]
+      },
+      {
+        date: "07-16 — 07-17",
+        title: "② 16 角色协议与匿名盲评",
+        mini: "混合双通道 + 3 步 JSON 抢救",
+        did: [
+          "落地 16 角色注册表与 17 份角色提示词（含 verifier 补齐）",
+          "构建“内部 JSON 契约 + 用户态流式 Markdown”混合双通道",
+          "上线平衡括号抽取 + 字段强转 + 1 次纠偏重问与匿名洗牌盲评"
+        ],
+        solved: [
+          "让无 JSON Mode 的文本模型稳定吐出结构化 Critic/Judge/Auditor 裁决",
+          "用盲评洗牌与 veto 机制有效拦截长尾翻车候选"
+        ]
+      },
+      {
+        date: "07-19 — 07-22",
+        title: "③ 消息拍平与 44 节点真并行",
+        mini: "修复吞指令深坑 + 提速 45%",
+        did: [
+          "定位上游丢弃 system 消息，在 sanitize.py 实现全消息按序拍平为 user",
+          "把多轮 Expert Council 拆成独立 Client 实例实现真并行，新增 Meta-Judge",
+          "新增 history.py 多轮上下文拼接与全链路会话导出调试器"
+        ],
+        solved: [
+          "确保全局协议与角色提示词真正抵达模型",
+          "3 轮 44 节点全议会总耗时从 50–60 分钟降至 32.8 分钟"
+        ]
+      },
+      {
+        date: "07-20 — 08-05",
+        title: "④ 30 轮打磨与全故障自愈",
+        mini: "零构建单文件 UI + 100% 节点成功",
+        did: [
+          "修复 PowerShell npm.cmd 启动问题；完成 Star/Recents 侧栏、未读点、导航条与网格折叠动画",
+          "上线“任意角色失败（含 504/超时/JSON 拒答）全触发梯队换模型重试”",
+          "新增编辑问题原子替换历史（replace_run_id）与 ✓/✕ 图标修正"
+        ],
+        solved: [
+          "前端无需 Node 构建即可开箱即用，交互细节贴合真实工作习惯",
+          "多 Agent 节点完成率从 95.4% 跃升至 100%（69/69 零失败）"
+        ]
+      }
+    ];
+
+    const phaseGridEl = document.getElementById("phaseGrid");
+    const phaseDetailEl = document.getElementById("phaseDetail");
+    let activePhase = 3;
+
+    function renderPhase() {
+      phaseGridEl.innerHTML = phases.map((p, i) => `
+        <button class="phase-card ${i === activePhase ? 'active' : ''}" data-i="${i}" type="button">
+          <span class="phase-date">${p.date}</span>
+          <span class="phase-title">${p.title}</span>
+          <span class="phase-mini">${p.mini}</span>
+        </button>
+      `).join("");
+      const cur = phases[activePhase];
+      phaseDetailEl.innerHTML = `
+        <div>
+          <h4>这一阶段做了什么</h4>
+          <ul>${cur.did.map(x => `<li>${x}</li>`).join("")}</ul>
+        </div>
+        <div>
+          <h4>解决了什么真实痛点</h4>
+          <ul>${cur.solved.map(x => `<li>${x}</li>`).join("")}</ul>
+        </div>
+      `;
+      phaseGridEl.querySelectorAll(".phase-card").forEach(b => {
+        b.addEventListener("click", () => {
+          activePhase = Number(b.dataset.i);
+          renderPhase();
+        });
+      });
+    }
+    renderPhase();
+  </script>
+</body>
+</html>

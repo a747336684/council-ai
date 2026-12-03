@@ -1,0 +1,11 @@
+{
+  "id": "33333333-3333-3333-3333-333333333333",
+  "run_id": "11111111-1111-1111-1111-111111111111",
+  "role": "system_architect",
+  "objective": "Produce a task DAG with acceptance criteria.",
+  "dependencies": [],
+  "acceptance_criteria": ["Every task has a role", "No dependency cycles"],
+  "status": "pending",
+  "assigned_model": "opus-4.8",
+  "prompt_version": "planner@1"
+}

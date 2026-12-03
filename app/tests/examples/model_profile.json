@@ -1,0 +1,17 @@
+{
+  "api_model": "opus-4.8",
+  "display_name": "Opus 4.8",
+  "provider_family": "Anthropic",
+  "enabled": true,
+  "available": true,
+  "group": "intelligent",
+  "speed_score": 4,
+  "intelligence_score": 10,
+  "cost_score": 8,
+  "capabilities": ["reasoning", "code", "long_context"],
+  "preferred_roles": ["planner", "synthesizer", "lead_coder"],
+  "fallback_models": ["gpt-5.6-sol", "sonnet-5"],
+  "max_concurrency": 1,
+  "last_probe_at": "2026-07-14T05:50:00Z",
+  "consecutive_failures": 0
+}

@@ -1,0 +1,267 @@
+{
+  "sample_name": "Run #21 · 3-Round Parallel Expert Council + Full-Failure Model Switch",
+  "date": "2026-08-05",
+  "sanitized": true,
+  "run_summary": {
+    "mode": "expert_council",
+    "status": "completed",
+    "created_at": "2026-08-05T10:16:00.485749+00:00",
+    "updated_at": "2026-08-05T10:48:51.148976+00:00",
+    "duration_sec": 1970.7,
+    "total_nodes": 44,
+    "nodes_done": 44,
+    "nodes_failed": 0,
+    "total_events": 182,
+    "final_answer_chars": 11560
+  },
+  "role_breakdown": {
+    "router (done)": 1,
+    "planner (done)": 3,
+    "lead_coder (done)": 3,
+    "module_coder (done)": 3,
+    "chief_reasoner (done)": 3,
+    "expert_a (done)": 3,
+    "first_principles (done)": 3,
+    "code_reviewer (done)": 3,
+    "critic (done)": 3,
+    "verifier (done)": 3,
+    "judge (done)": 10,
+    "synthesizer (done)": 3,
+    "auditor (done)": 3
+  },
+  "model_usage": {
+    "gemini-3.5-flash": 2,
+    "opus-4.8": 5,
+    "gpt-5.6-sol": 6,
+    "sonnet-5": 3,
+    "gpt-5.4": 3,
+    "gpt-5.2": 2,
+    "grok-4.3": 1,
+    "kimi-k2.7-code": 2,
+    "gpt-5.5": 1,
+    "deepseek-v4-pro": 5,
+    "grok-build-0.1": 1,
+    "spacexai-4.5": 2,
+    "opus-4.7": 5,
+    "glm-5.2": 1,
+    "gemini-3.1-pro": 3,
+    "sonnet-4.6": 2
+  },
+  "key_events_timeline": [
+    {
+      "id": "1198",
+      "ts": "2026-08-05T10:16:00.506087+00:00",
+      "type": "run.created",
+      "data": {
+        "query_summary": "Design a Python workflow LLM cost-effectiveness evaluation system under restricted text-only gateway constraints."
+      }
+    },
+    {
+      "id": "1205",
+      "ts": "2026-08-05T10:16:12.300047+00:00",
+      "type": "council.plan",
+      "data": {
+        "mode": "expert_council",
+        "rounds": 3,
+        "parallel": true,
+        "auto": true,
+        "candidates": 5
+      }
+    },
+    {
+      "id": "1209",
+      "ts": "2026-08-05T10:16:12.305723+00:00",
+      "type": "council.round_started",
+      "data": {
+        "round": 1,
+        "total": 3,
+        "tier": 0,
+        "parallel": true
+      }
+    },
+    {
+      "id": "1212",
+      "ts": "2026-08-05T10:16:12.345784+00:00",
+      "type": "council.round_started",
+      "data": {
+        "round": 2,
+        "total": 3,
+        "tier": 1,
+        "parallel": true
+      }
+    },
+    {
+      "id": "1215",
+      "ts": "2026-08-05T10:16:12.382022+00:00",
+      "type": "council.round_started",
+      "data": {
+        "round": 3,
+        "total": 3,
+        "tier": 2,
+        "parallel": true
+      }
+    },
+    {
+      "id": "1240",
+      "ts": "2026-08-05T10:22:40.473560+00:00",
+      "type": "agent.model_switched",
+      "data": {
+        "task_id": "a4671312-73d3-438f-bf42-272130d44a7d:r3:planner",
+        "role": "planner",
+        "name": "Planner 规划器",
+        "from_model": "sonnet-5",
+        "to_model": "opus-4.8",
+        "reason": "no JSON object found in model output",
+        "attempts_before_switch": 2
+      }
+    },
+    {
+      "id": "1275",
+      "ts": "2026-08-05T10:29:57.655979+00:00",
+      "type": "agent.model_switched",
+      "data": {
+        "task_id": "a4671312-73d3-438f-bf42-272130d44a7d:review",
+        "role": "code_reviewer",
+        "name": "代码 Reviewer",
+        "from_model": "sonnet-5",
+        "to_model": "opus-4.7",
+        "reason": "no JSON object found in model output",
+        "attempts_before_switch": 2
+      }
+    },
+    {
+      "id": "1307",
+      "ts": "2026-08-05T10:35:20.026144+00:00",
+      "type": "judge.completed",
+      "data": {
+        "task_id": "a4671312-73d3-438f-bf42-272130d44a7d:r3:judge-1",
+        "ranking": [
+          "C2",
+          "C1",
+          "C5",
+          "C4",
+          "C3"
+        ],
+        "scores_summary": "{'C1': 8.5, 'C2': 9.2, 'C3': 2.0, 'C4': 7.8, 'C5': 8.1}"
+      }
+    },
+    {
+      "id": "1311",
+      "ts": "2026-08-05T10:35:34.439902+00:00",
+      "type": "judge.completed",
+      "data": {
+        "task_id": "a4671312-73d3-438f-bf42-272130d44a7d:r2:judge-1",
+        "ranking": [],
+        "scores_summary": "[]"
+      }
+    },
+    {
+      "id": "1315",
+      "ts": "2026-08-05T10:36:06.882523+00:00",
+      "type": "judge.completed",
+      "data": {
+        "task_id": "a4671312-73d3-438f-bf42-272130d44a7d:r2:judge-2",
+        "ranking": [],
+        "scores_summary": "[]"
+      }
+    },
+    {
+      "id": "1320",
+      "ts": "2026-08-05T10:37:20.069595+00:00",
+      "type": "judge.completed",
+      "data": {
+        "task_id": "a4671312-73d3-438f-bf42-272130d44a7d:r3:judge-2",
+        "ranking": [
+          "C2",
+          "C1",
+          "C4",
+          "C5",
+          "C3"
+        ],
+        "scores_summary": "[{'candidate_id': 'C1', 'dimension_scores': {'correctness': 8, 'completeness': 8, 'actionability': 8, 'risk_control': 8, 'clarity': 9}, 'weighted_total': 8.1, 'vetoed': False, 'veto_reasons': [], 'strengths': [\"用'比赛裁判制'重"
+      }
+    },
+    {
+      "id": "1334",
+      "ts": "2026-08-05T10:38:06.434596+00:00",
+      "type": "council.round_finished",
+      "data": {
+        "round": 2,
+        "status": "completed",
+        "chars": 11560
+      }
+    },
+    {
+      "id": "1346",
+      "ts": "2026-08-05T10:39:52.583964+00:00",
+      "type": "council.round_finished",
+      "data": {
+        "round": 3,
+        "status": "completed",
+        "chars": 5420
+      }
+    },
+    {
+      "id": "1349",
+      "ts": "2026-08-05T10:41:03.626337+00:00",
+      "type": "judge.completed",
+      "data": {
+        "task_id": "a4671312-73d3-438f-bf42-272130d44a7d:judge-1",
+        "ranking": [],
+        "scores_summary": "[{'candidate_id': 'C1', 'correctness': 7.4, 'completeness': 9.1, 'actionability': 8.7, 'risk_control': 8.5, 'clarity': 8.0, 'weighted_total': 8.369, 'veto': False}, {'candidate_id': 'C2', 'correctness': 9.3, 'completenes"
+      }
+    },
+    {
+      "id": "1353",
+      "ts": "2026-08-05T10:43:13.965043+00:00",
+      "type": "judge.completed",
+      "data": {
+        "task_id": "a4671312-73d3-438f-bf42-272130d44a7d:judge-2",
+        "ranking": [
+          "C2",
+          "C4",
+          "C1",
+          "C3",
+          "C5"
+        ],
+        "scores_summary": "[{'candidate_id': 'C1', 'dimensions': {'correctness': 8.0, 'completeness': 8.5, 'actionability': 8.5, 'risk_control': 8.0, 'clarity': 8.5}, 'weighted_total': 8.29, 'notes': \"提出'先质量门槛再算成本'的双阶段框架与非线性效用曲线，具体到 Mann-Whitney U"
+      }
+    },
+    {
+      "id": "1363",
+      "ts": "2026-08-05T10:46:48.194924+00:00",
+      "type": "council.round_finished",
+      "data": {
+        "round": 1,
+        "status": "completed",
+        "chars": 9178
+      }
+    },
+    {
+      "id": "1379",
+      "ts": "2026-08-05T10:48:51.145689+00:00",
+      "type": "run.completed",
+      "data": {
+        "final_answer_chars": 11560,
+        "preview": "# 多步骤工作流模型性价比评估系统：产品与评估制度方案\n\n## 一、核心结论\n\n不要把它做成“收集轨迹 → 一个强 Prompt 打总分 → 总分除以 Token 成本 → 排名”的工具。\n\n更可靠的产品定位是：\n\n> **面向特定 AI 工作流的质量、可靠性、风险与成本决策平台。**\n\n系统真正要回答的是：\n\n1. 哪些模型达到了该工作流的最低可用质量？\n2. 在质量达标的模型中，哪个完成一次**合格任务**的成本最低？\n3. 哪个模型更稳定，严重失败风险更小？\n4. 模型间差异是真实、稳定的，还是样本与评审波动造成的？\n5. 不同模型分别适合哪些任务..."
+      }
+    }
+  ],
+  "auditor_reports": [
+    {
+      "task_id": "a4671312-73d3-438f-bf42-272130d44a7d:r2:audit",
+      "model": "gpt-5.4",
+      "summary": "通过终审，可直接交付。该答案已覆盖用户的核心需求、主要约束与产品方法论要求，未发现需要阻止交付的实质性问题。"
+    },
+    {
+      "task_id": "a4671312-73d3-438f-bf42-272130d44a7d:r3:audit",
+      "model": "gemini-3.5-flash",
+      "summary": "工作流模型性价比评估系统产品方案质量极高，完美契合了严谨统计学、LLM自动化评分、受限纯文本聚合网关限制（零协议级保障、无System Prompt、温控缺失）等各项要求，没有阻碍交付的实质性问题，判定为通过。"
+    },
+    {
+      "task_id": "a4671312-73d3-438f-bf42-272130d44a7d:audit",
+      "model": "sonnet-4.6",
+      "summary": "终审通过。最终答案全面覆盖所有验收标准，产品层面论述完整，统计严谨性、受限纯文本聚合网关约束缓解、成本核算口径、防作弊机制、安全边界均有充分处理，可直接交付。"
+    }
+  ]
+}

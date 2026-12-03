@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Local caches (kept off C: drive)
+.cache/
+
+# Secrets & data
+.env
+data/
+*.db
+*.db-journal
+
+# Node / frontend
+node_modules/
+web/dist/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
